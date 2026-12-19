@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swapnil Rathod — Web Showcase & Backend Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-elevated: #0f172a;
+      --card: rgba(15, 23, 42, 0.78);
+      --card-hover: rgba(30, 41, 59, 0.85);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(99, 102, 241, 0.45);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #22d3ee;
+      --success: #10b981;
+      --warn: #f59e0b;
+      --radius: 16px;
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
+        radial-gradient(800px 450px at 90% 10%, rgba(34, 211, 238, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.8);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    .btn-whatsapp {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-whatsapp:hover {
+      background: rgba(16, 185, 129, 0.22);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #818cf8, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust-strip span::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 60px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 560px;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .filter-btn.active {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--accent);
+      color: #e0e7ff;
+    }
+
+    /* Project Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+
+    .card-banner {
+      height: 118px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 13, 22, 0.1), rgba(9, 13, 22, 0.65));
+      pointer-events: none;
+    }
+
+    .banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      background: rgba(9, 13, 22, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+    }
+
+    .status-live {
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .status-wip {
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .banner-title {
+      z-index: 1;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .client-label {
+      font-size: 0.78rem;
+      color: #93c5fd;
+      font-weight: 500;
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.1);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-footer .btn {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+    }
+
+    /* Process */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .step-num {
+      font-size: 0.8rem;
+      color: var(--accent-2);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .step-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .skill-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .skill-box h3 {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      color: #e2e8f0;
+    }
+
+    /* Contact */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+    }
+
+    .contact-info h2 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .contact-links a:hover {
+      border-color: var(--border-strong);
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    .contact-links span.label {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.7);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 98px;
+      resize: vertical;
+    }
+
+    #form-status {
+      font-size: 0.85rem;
+      color: #6ee7b7;
+      min-height: 20px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 38px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 54px 0 40px;
+      }
+
+      .contact-wrap {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Swapnil Rathod</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#process">How I Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="https://wa.me/919574092387?text=Hi%20Swapnil%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
+        target="_blank" rel="noopener" class="btn btn-whatsapp">
+        WhatsApp Me
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow mono">// portfolio · web & backend engineering</div>
+      <h1>Fast websites & backend systems <span class="gradient-text">built to ship.</span></h1>
+      <p>
+        I'm Swapnil Rathod — a Java & AI Backend Engineer and IIIT Vadodara alumnus. I design mobile-first business
+        websites with easy CMS control, interactive web templates, and reliable Spring Boot APIs.
+      </p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">Explore My Work ↓</a>
+        <a href="https://swapnil31098.github.io/resume/" target="_blank" rel="noopener" class="btn btn-ghost">View Full
+          Resume ↗</a>
+      </div>
+      <div class="trust-strip">
+        <span>IIIT Vadodara Alumnus</span>
+        <span>Ex-Concentrix Java Backend Engineer</span>
+        <span>Sanity CMS & AI</span>
+      </div>
+    </section>
+
+    <!-- Work / Project Showcase -->
+    <section id="work">
+      <div class="section-head">
+        <div>
+          <h2>Featured Projects</h2>
+          <p>Click any live site to open it directly, see who it was built for, and explore how it works.</p>
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="All">All</button>
+          <button class="filter-btn" data-filter="Business Websites">Business Websites</button>
+          <button class="filter-btn" data-filter="Interactive">Interactive</button>
+          <button class="filter-btn" data-filter="Engineering">Engineering</button>
+        </div>
+      </div>
+      <div class="grid" id="project-grid"></div>
+    </section>
+
+    <!-- Process -->
+    <section id="process">
+      <div class="section-head">
+        <div>
+          <h2>How I Work</h2>
+          <p>Simple, transparent process so you can preview your site before committing.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <span class="step-num mono">01 / PREVIEW FIRST</span>
+          <h3>Mobile-Ready Sample</h3>
+          <p>Share your business name and photos — I build a clean working preview you can open and test right on your
+            phone.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num mono">02 / CMS CONTROL</span>
+          <h3>Edit Anytime with Sanity</h3>
+          <p>Update prices, outfits, property listings, or banners from a simple dashboard — no developer needed for
+            daily edits.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num mono">03 / GO LIVE</span>
+          <h3>Fast Hosting & Leads</h3>
+          <p>Deployed with instant load times plus direct WhatsApp buttons and Web3Forms inquiry capture built in.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <h2>Technical Stack</h2>
+          <p>From clean frontend catalogs to enterprise Java microservices.</p>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Backend & Architecture</h3>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Microservices</span>
+            <span class="tag">REST APIs</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">RabbitMQ</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Web & CMS Delivery</h3>
+          <div class="tags">
+            <span class="tag">HTML / CSS / JS</span>
+            <span class="tag">Sanity CMS</span>
+            <span class="tag">GitHub Pages</span>
+            <span class="tag">Web3Forms</span>
+            <span class="tag">Mobile-First UI</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Cloud, DevOps & AI</h3>
+          <div class="tags">
+            <span class="tag">Docker</span>
+            <span class="tag">Kubernetes</span>
+            <span class="tag">Jenkins</span>
+            <span class="tag">GCP</span>
+            <span class="tag">AI Prompt Engineering</span>
+            <span class="tag">Agentic Workflows</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <h2>Start a Project</h2>
+          <p>Need a catalog site for your business, a custom interactive page, or Java/Spring Boot backend help? Reach
+            out directly.</p>
+          <div class="contact-links">
+            <a href="https://wa.me/919574092387?text=Hi%20Swapnil%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20website."
+              target="_blank" rel="noopener">
+              <span>WhatsApp · +91 95740 92387</span>
+              <span class="label">Fastest reply →</span>
+            </a>
+            <a href="mailto:swapnil31098@gmail.com">
+              <span>swapnil31098@gmail.com</span>
+              <span class="label">Email →</span>
+            </a>
+            <a href="https://github.com/swapnil31098" target="_blank" rel="noopener">
+              <span>github.com/swapnil31098</span>
+              <span class="label">Code & Repos →</span>
+            </a>
+          </div>
+        </div>
+
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <!-- Optional: replace YOUR_WEB3FORMS_ACCESS_KEY with your actual Web3Forms key -->
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+          <input type="hidden" name="subject" value="New Portfolio Inquiry" />
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="text" name="contact" placeholder="WhatsApp Number or Email" required />
+          <select name="project_type" required>
+            <option value="" disabled selected>What are you looking for?</option>
+            <option value="Business Website">Business Website / Catalog</option>
+            <option value="CMS / Redesign">Website Redesign or Sanity CMS</option>
+            <option value="Interactive Template">Custom Greeting / Interactive Page</option>
+            <option value="Backend / API Work">Java / Spring Boot / AI Role or Gig</option>
+          </select>
+          <textarea name="message" placeholder="Tell me briefly about your business or project..." required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <div id="form-status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Swapnil Rathod
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================
+    // ADD FUTURE PROJECTS HERE — just copy & paste one object!
+    // =========================================================
+    const PROJECTS = [
+      {
+        title: "Dia Creation",
+        client: "Clothing & Fashion Store · Godhra",
+        category: "Business Websites",
+        status: "Live Demo",
+        statusType: "live",
+        summary: "Mobile-first outfit catalog with purple-and-white brand styling, backed by Sanity CMS so collections can be updated without touching code.",
+        tech: ["HTML/CSS/JS", "Sanity CMS", "GitHub Pages"],
+        liveUrl: "https://swapnil31098.github.io/dia-creation/",
+        repoUrl: "https://github.com/swapnil31098/dia-creation",
+        accent: "linear-gradient(135deg, #5b21b6, #9333ea)"
+      },
+      {
+        title: "Kailasha Developers",
+        client: "Real Estate & Construction",
+        category: "Business Websites",
+        status: "Live Demo",
+        statusType: "live",
+        summary: "Property showcase website powered by Sanity Studio for live project listings and Web3Forms integration for site-visit lead capture.",
+        tech: ["Sanity Studio", "Web3Forms", "GitHub Pages"],
+        liveUrl: "https://swapnil31098.github.io/kailasha-developers/",
+        repoUrl: "https://github.com/swapnil31098/kailasha-developers",
+        accent: "linear-gradient(135deg, #0f766e, #0284c7)"
+      },
+      {
+        title: "Ayamik Clothing Store",
+        client: "Clothing Retail Sample",
+        category: "Business Websites",
+        status: "In Progress",
+        statusType: "wip",
+        summary: "Customizable retail catalog sample featuring dynamic Sanity schemas, editable styles, and a streamlined mobile shopping showcase.",
+        tech: ["Sanity CMS", "Responsive UI", "HTML/JS"],
+        liveUrl: "https://github.com/swapnil31098",
+        repoUrl: "https://github.com/swapnil31098",
+        accent: "linear-gradient(135deg, #b45309, #ea580c)"
+      },
+      {
+        title: "Wish4U Templates",
+        client: "Interactive Occasion Links",
+        category: "Interactive",
+        status: "Live Repo",
+        statusType: "live",
+        summary: "Collection of shareable, WhatsApp-ready interactive birthday and occasion greeting pages including Roast Audit and Golden Scratch templates.",
+        tech: ["HTML/CSS/JS", "Interactive UI", "URL Params"],
+        liveUrl: "https://github.com/swapnil31098/wish4u",
+        repoUrl: "https://github.com/swapnil31098/wish4u",
+        accent: "linear-gradient(135deg, #be185d, #ec4899)"
+      },
+      {
+        title: "Interactive Resume",
+        client: "Personal Engineering CV",
+        category: "Engineering",
+        status: "Live",
+        statusType: "live",
+        summary: "Single-page live portfolio resume showcasing enterprise Java, Spring Boot microservices, DevOps stack, AI workflows, and teaching background.",
+        tech: ["Java / Spring Boot", "HTML/CSS/JS", "GitHub Pages"],
+        liveUrl: "https://swapnil31098.github.io/resume/",
+        repoUrl: "https://github.com/swapnil31098/resume",
+        accent: "linear-gradient(135deg, #1d4ed8, #4f46e5)"
+      }
+    ];
+
+    const grid = document.getElementById("project-grid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function renderProjects(filter = "All") {
+      const list = filter === "All"
+        ? PROJECTS
+        : PROJECTS.filter(p => p.category === filter);
+
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <div class="card-banner" style="background: ${p.accent};">
+            <div class="banner-top">
+              <span class="badge">${p.category}</span>
+              <span class="badge ${p.statusType === 'live' ? 'status-live' : 'status-wip'}">● ${p.status}</span>
+            </div>
+            <div class="banner-title">${p.title}</div>
+          </div>
+          <div class="card-body">
+            <div class="client-label">${p.client}</div>
+            <p>${p.summary}</p>
+            <div class="tags">
+              ${p.tech.map(t => `<span class="tag">${t}</span>`).join("")}
+            </div>
+            <div class="card-footer">
+              <a href="${p.liveUrl}" target="_blank" rel="noopener" class="btn btn-primary">Open Site ↗</a>
+              <a href="${p.repoUrl}" target="_blank" rel="noopener" class="btn btn-ghost">Details</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Contact Form handler (falls back gracefully if Web3Forms key isn't set)
+    const form = document.getElementById("contact-form");
+    const statusEl = document.getElementById("form-status");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      if (formData.get("access_key") === "YOUR_WEB3FORMS_ACCESS_KEY") {
+        const text = encodeURIComponent(
+          `Hi Swapnil, my name is ${formData.get("name")} (${formData.get("contact")}). Looking for: ${formData.get("project_type")}. ${formData.get("message")}`
+        );
+        window.open(`https://wa.me/919574092387?text=${text}`, "_blank");
+        statusEl.textContent = "Opening WhatsApp with your message...";
+        return;
+      }
+      statusEl.textContent = "Sending...";
+      try {
+        const res = await fetch(form.action, { method: "POST", body: formData });
+        const data = await res.json();
+        if (data.success) {
+          statusEl.textContent = "Message sent! I'll reply soon.";
+          form.reset();
+        } else {
+          statusEl.style.color = "#fca5a5";
+          statusEl.textContent = "Could not send. Please use WhatsApp or email.";
+        }
+      } catch {
+        statusEl.style.color = "#fca5a5";
+        statusEl.textContent = "Network error. Please use WhatsApp or email.";
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProjects();
+  </script>
+</body>
+
+</html>
